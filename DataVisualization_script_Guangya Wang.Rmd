@@ -74,6 +74,28 @@ Gh1viol <- ggplot(Gh1Data,
 
 Gh1viol
 
+Gh1viol <- ggplot(Gh1Data,
+                aes(x = Employment, y = Time_free_1, fill = Employment)) + 
+  geom_jitter(width = 0.2, size = 0.3, alpha = 0.05, color = "grey") +  # 最底层
+  geom_violin(width = 1, alpha = 0.6, color = "darkgrey") +
+  geom_boxplot(width = .12, alpha = 0.8, color = "black") +
+  labs(x = "Employment Status",
+        y = "Daily Free Time",
+        title = "The relationship between employment and daily free time") + 
+  theme_minimal(base_size = 12) +
+  ylim(-20, 380)+
+  theme(
+    plot.title = element_text(size = 20),
+    axis.title.x = element_text(size = 20),
+    axis.title.y = element_text(size = 20),
+    axis.text.x = element_text(size = 14, angle = 45, hjust = 1),
+    axis.text.y = element_text(size = 14),
+    legend.title = element_text(size = 12),
+    legend.text = element_text(size = 10)
+  )
+
+Gh1viol
+
 ```
 
 ## H1 - Raincloud Plot
@@ -118,9 +140,16 @@ Gh2jitter <- ggplot(Gh2Data,
                   aes(x = Time_free_1, y = collectTotal)) + 
   geom_jitter(width=.12, height=.04,alpha=.04,size=.6) + 
   labs(x="Daily free time",
-        y="Collectivistic attitude",
-        title="Relationship between daily free time and collectiveistic attitude")+
-  theme_minimal(base_size = 12)
+        y="Collectivistic attitudes",
+        title="Association between daily free time and collectivistic attitudes")+
+  theme_minimal(base_size = 12)+
+  theme(
+    plot.title = element_text(size = 18),
+    axis.title.x = element_text(size = 16),
+    axis.title.y = element_text(size = 16),
+    axis.text.x = element_text(size = 14),
+    axis.text.y = element_text(size = 14)
+  )
 
 Gh2jitter
 
@@ -133,6 +162,23 @@ Gh2jitter
 ```{r}
 #Scatter Plot with line
 Gh2line <- Gh2jitter + geom_smooth(method="lm")
+Gh2line
+
+Gh2jitter <- ggplot(Gh2Data,
+                  aes(x = Time_free_1, y = collectTotal)) + 
+  geom_jitter(width = .12, height = .4,   # height调大
+              alpha = .08, size = .6) + 
+  labs(x = "Daily free time",
+        y = "Collectivistic attitude",
+        title = "Relationship between daily free time and collectivistic attitude") +
+  theme_minimal(base_size = 12)
+
+Gh2line <- Gh2jitter + 
+  geom_smooth(method = "lm",
+              color = "red",
+              fill = "pink",
+              level = 0.99)  # 默认是0.95，调高到0.99让区间更宽
+
 Gh2line
 
 ```

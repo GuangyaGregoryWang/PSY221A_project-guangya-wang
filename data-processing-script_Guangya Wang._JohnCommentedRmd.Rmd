@@ -109,6 +109,34 @@ str(Gdata[, "Time_free_1"])
 Gh1Data <- Gdata[!is.na(Gdata$Time_free_1) & !is.na(Gdata$Employment),
                c("ResponseId","Employment","Time_free_1")]
 
+table(Gh1Data$Employment)
+ggplot(Gh1Data,
+       aes(x = Employment))+
+  geom_bar()+
+  geom_text(stat = "count", aes(label = after_stat(count)), vjust = -0.5) +
+  ylim(0, 40000) +
+  labs(title = "Distribution of employment", x = "Employment", y = "Count")+
+  theme(
+    axis.text.x = element_text(size = 18, angle = 45, hjust = 1),   # x轴刻度标签大小
+    axis.text.y = element_text(size = 18),   # y轴刻度标签大小
+    axis.title.x = element_text(size = 20),  # x轴标题大小
+    axis.title.y = element_text(size = 20),  # y轴标题大小
+    plot.title = element_text(size = 20))     # 图标题大小
+
+summary(Gh1Data$Time_free_1)
+library(psych)
+describe(Gh1Data$Time_free_1)
+
+ggplot(Gh1Data, aes(x = Time_free_1)) +
+  geom_histogram(bins = 30) +
+  labs(title = "Distribution of daily free time", x = "Daily free time", y = "Count")+
+  theme(
+    axis.text.x = element_text(size = 18, angle = 45, hjust = 1),   # x轴刻度标签大小
+    axis.text.y = element_text(size = 18),   # y轴刻度标签大小
+    axis.title.x = element_text(size = 20),  # x轴标题大小
+    axis.title.y = element_text(size = 20),  # y轴标题大小
+    plot.title = element_text(size = 20))     # 图标题大小
+
 write.csv(Gh1Data, file = "Data/processed_data/Gh1Data.csv", row.names = FALSE)
 
 ```
@@ -165,6 +193,21 @@ write.csv(Gh2Data,file = "Data/processed_data/Gh2Data.csv", row.names = FALSE)
 
 summary(Gh2Data$Time_free_1)
 summary(Gh2Data$collectTotal)
+
+
+summary(Gh2Data$collectTotal)
+library(psych)
+describe(Gh2Data$collectTotal)
+
+ggplot(Gh2Data, aes(x = collectTotal)) +
+  geom_histogram(bins = 28) +
+  labs(title = "Distribution of collectivistic attitudes", x = "Collectivistic attitudes", y = "Count")+
+  theme(
+    axis.text.x = element_text(size = 18),   # x轴刻度标签大小
+    axis.text.y = element_text(size = 18),   # y轴刻度标签大小
+    axis.title.x = element_text(size = 20),  # x轴标题大小
+    axis.title.y = element_text(size = 20),  # y轴标题大小
+    plot.title = element_text(size = 20))     # 图标题大小
 ######## do not have results, check ##########
 
 
