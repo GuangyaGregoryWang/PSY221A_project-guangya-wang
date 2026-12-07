@@ -32,10 +32,11 @@ cor.test(Gh2Data$Time_free_1,Gh2Data$collectTotal)
 ```{r t_test}
 # For t-test, we will compare Male and Female respondents only.
 # Keep the original h1Data unchanged.
+###JK: I corrected the employment factor levels and added the missing comma so the H1 group comparisons can run. ###
 Gh1Data$Employment <- factor(Gh1Data$Employment,
-                             levels = c())
+                             levels = c("Full-time", "Part-time", "Self-employed", "Unemployed", "Student", "Retired"))
 
-h1Test <- Gh1Data[Gh1Data$Employment %in% c("Student","Full-time")]
+h1Test <- Gh1Data[Gh1Data$Employment %in% c("Student","Full-time"), ]
 # Check the groups and their descriptive statistics before testing.
 table(h1Test$Employment)
 by(h1Test$Time_free_1,h1Test$Employment, mean)
